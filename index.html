@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holographic Birthday Transmission • Ate Gina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Playfair Display for classy serif display, Plus Jakarta Sans for clean futuristic legibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tone.js for harmonic futuristic chimes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* Custom Theme Variables & Futuristic Hologram Styling */
+        :root {
+            --bg-obsidian: #0d0406;
+            --crimson-glow: #ff2a4b;
+            --crimson-deep: #800f22;
+            --gold-champagne: #d4af37;
+            --gold-light: #f9e29c;
+            --rose-ivory: #fff5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--rose-ivory);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 42, 75, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #0d0406 0%, #160509 50%, #0a0304 100%);
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Subtle Holographic Grid Overlay */
+        .holo-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 42, 75, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphic Hologram Panel */
+        .holo-panel {
+            background: linear-gradient(145deg, rgba(34, 9, 14, 0.72) 0%, rgba(18, 5, 8, 0.86) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 42, 75, 0.35);
+            box-shadow: 
+                0 0 35px rgba(255, 42, 75, 0.16),
+                inset 0 0 24px rgba(212, 175, 55, 0.08);
+            position: relative;
+        }
+
+        .holo-panel::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 42, 75, 0.65), rgba(212, 175, 55, 0.55), rgba(255, 42, 75, 0.25));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Holographic Text Shimmer */
+        .holo-text-gold {
+            background: linear-gradient(90deg, #d4af37, #fff5f5, #f9e29c, #d4af37);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Pulsing Biometric Ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            50% { transform: scale(1.06); opacity: 0.25; }
+            100% { transform: scale(0.95); opacity: 0.75; }
+        }
+
+        .animate-pulse-ring {
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        .animate-spin-reverse {
+            animation: spinSlow 32s linear infinite reverse;
+        }
+
+        /* Candle Flame Flicker */
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1deg); opacity: 0.95; }
+            25% { transform: scaleY(1.08) scaleX(0.94) rotate(2deg); opacity: 1; }
+            50% { transform: scaleY(0.93) scaleX(1.04) rotate(-2deg); opacity: 0.88; }
+            75% { transform: scaleY(1.05) scaleX(0.96) rotate(1deg); opacity: 0.98; }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 1.6s infinite ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        /* Petal Node Glow & Hover */
+        .gratitude-node {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gratitude-node:hover, .gratitude-node.active {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 22px rgba(255, 42, 75, 0.45), inset 0 0 12px rgba(212, 175, 55, 0.3);
+            border-color: #f9e29c;
+        }
+
+        /* Smooth Reveal Transitions */
+        .fade-slide-up {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scanline Subtle Effect */
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 42, 75, 0.03) 51%);
+            background-size: 100% 4px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0406;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 42, 75, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="holo-grid scanline relative selection:bg-rose-600 selection:text-white">
+
+    <!-- Interactive Background Particle & Petal Canvas -->
+    <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Audio & Sparkle Controls (Top Bar) -->
+    <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 sm:px-8 pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-2 rounded-full bg-black/50 border border-rose-500/30 px-3.5 py-1.5 backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-rose-500 animate-ping"></span>
+            <span class="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-rose-200/90 font-medium">Holo-Capsule // AG-01</span>
+        </div>
+
+        <div class="pointer-events-auto flex items-center gap-2">
+            <!-- Burst Petals Button -->
+            <button id="burstBtn" title="Release Luminous Petals" class="p-2.5 rounded-full bg-black/50 border border-amber-400/30 text-amber-300 hover:bg-rose-950/60 hover:border-amber-300 transition active:scale-95 backdrop-blur-md">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Sound Toggle Button -->
+            <button id="soundToggleBtn" aria-label="Toggle Sound" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/50 border border-rose-500/30 text-rose-100 text-xs hover:border-amber-400/60 transition active:scale-95 backdrop-blur-md">
+                <svg id="soundOnIcon" class="w-4 h-4 text-amber-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg id="soundOffIcon" class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="soundLabel" class="hidden sm:inline tracking-wider uppercase text-[11px]">Audio Off</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 1: LOCKED HOLOGRAM CAPSULE / BIOMETRIC BOTANICAL SEAL           -->
+    <!-- ===================================================================== -->
+    <section id="lockScreen" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center transition-all duration-700">
+        <div class="max-w-md w-full holo-panel rounded-3xl p-8 sm:p-10 flex flex-col items-center">
+            <!-- Top Classification Tag -->
+            <span class="text-[11px] uppercase tracking-[0.28em] text-amber-300/90 mb-6 font-medium">
+                Encrypted Royal Tribute
+            </span>
+
+            <!-- Holographic Botanical Core SVG -->
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-7">
+                <!-- Outer Rotating Circuit Ring -->
+                <svg class="absolute inset-0 w-full h-full animate-spin-slow text-rose-500/40" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6 2 6"/>
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="24 12"/>
+                </svg>
+
+                <!-- Inner Reverse Ring -->
+                <svg class="absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] animate-spin-reverse text-amber-300/40" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 10"/>
+                </svg>
+
+                <!-- Pulsing Aura -->
+                <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-rose-600/30 via-red-500/20 to-amber-400/25 blur-xl animate-pulse-ring"></div>
+
+                <!-- Glowing Holographic Lotus / Rose Emblem -->
+                <svg class="relative z-10 w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[0_0_16px_rgba(255,42,75,0.8)]" viewBox="0 0 120 120" fill="none">
+                    <!-- Petals -->
+                    <path d="M60 18C68 36 74 52 60 72C46 52 52 36 60 18Z" fill="url(#roseGrad)" stroke="#f9e29c" stroke-width="1.2"/>
+                    <path d="M60 72C42 66 28 54 26 36C44 40 54 54 60 72Z" fill="url(#roseGrad)" stroke="#ff2a4b" stroke-width="1.2"/>
+                    <path d="M60 72C78 66 92 54 94 36C76 40 66 54 60 72Z" fill="url(#roseGrad)" stroke="#ff2a4b" stroke-width="1.2"/>
+                    <path d="M60 76C38 78 22 70 16 56C34 54 48 62 60 76Z" fill="url(#roseGrad2)" stroke="#d4af37" stroke-width="1"/>
+                    <path d="M60 76C82 78 98 70 104 56C86 54 72 62 60 76Z" fill="url(#roseGrad2)" stroke="#d4af37" stroke-width="1"/>
+                    <!-- Stem & Leaves -->
+                    <path d="M60 74V104" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M60 90C50 86 44 88 40 94C48 96 55 94 60 90Z" fill="#d4af37" fill-opacity="0.4" stroke="#f9e29c" stroke-width="1"/>
+                    <path d="M60 86C70 82 76 84 80 90C72 92 65 90 60 86Z" fill="#d4af37" fill-opacity="0.4" stroke="#f9e29c" stroke-width="1"/>
+                    <!-- Center Core Gem -->
+                    <circle cx="60" cy="54" r="4.5" fill="#fff5f5" stroke="#d4af37" stroke-width="1.5"/>
+                    <defs>
+                        <linearGradient id="roseGrad" x1="60" y1="18" x2="60" y2="76" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ff2a4b" stop-opacity="0.85"/>
+                            <stop offset="100%" stop-color="#590916" stop-opacity="0.5"/>
+                        </linearGradient>
+                        <linearGradient id="roseGrad2" x1="16" y1="56" x2="104" y2="78" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#ff2a4b" stop-opacity="0.55"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <h1 class="font-cinzel text-2xl sm:text-3xl font-semibold tracking-wide holo-text-gold mb-2">
+                For Ate Gina
+            </h1>
+            <p class="text-rose-100/75 text-sm sm:text-base font-light leading-relaxed mb-8">
+                A custom holographic tribute prepared in honor of your life, wisdom, and spiritual leadership.
+            </p>
+
+            <!-- Touch to Unlock Button -->
+            <button id="unlockBtn" class="group relative w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-700 via-red-600 to-rose-700 text-white font-medium tracking-wider uppercase text-xs sm:text-sm shadow-[0_0_25px_rgba(255,42,75,0.5)] hover:shadow-[0_0_38px_rgba(212,175,55,0.65)] border border-amber-300/50 transition-all duration-300 active:scale-95 overflow-hidden">
+                <span class="relative z-10 flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5 text-amber-200 group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2a7 7 0 0 1 7 7v3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1V9a7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5v3h10V9a5 5 0 0 0-5-5z"/>
+                    </svg>
+                    Touch to Unlock Birthday Transmission
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 2: MAIN HOLOGRAPHIC BIRTHDAY EXPERIENCE (HIDDEN INITIALLY)      -->
+    <!-- ===================================================================== -->
+    <main id="mainCard" class="hidden relative z-10 max-w-4xl mx-auto px-4 pt-20 pb-24 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- HERO HOLOGRAPHIC BANNER -->
+        <section class="holo-panel rounded-3xl p-6 sm:p-10 md:p-12 text-center overflow-hidden fade-slide-up">
+            <!-- Corner Botanical Hologram Filigree (Top Left & Top Right) -->
+            <svg class="absolute top-0 left-0 w-24 h-24 sm:w-32 sm:h-32 text-rose-500/45 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                <path d="M0 90 C20 60, 40 30, 95 0" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M12 65 C25 55, 32 45, 28 30 C16 36, 10 48, 12 65 Z" fill="rgba(255,42,75,0.22)" stroke="#f9e29c" stroke-width="0.9"/>
+                <path d="M42 35 C55 28, 65 20, 62 8 C50 12, 42 22, 42 35 Z" fill="rgba(212,175,55,0.25)" stroke="#ff2a4b" stroke-width="0.9"/>
+                <circle cx="95" cy="14" r="2.5" fill="#f9e29c"/>
+            </svg>
+            <svg class="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 text-rose-500/45 pointer-events-none scale-x-[-1]" viewBox="0 0 120 120" fill="none">
+                <path d="M0 90 C20 60, 40 30, 95 0" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M12 65 C25 55, 32 45, 28 30 C16 36, 10 48, 12 65 Z" fill="rgba(255,42,75,0.22)" stroke="#f9e29c" stroke-width="0.9"/>
+                <path d="M42 35 C55 28, 65 20, 62 8 C50 12, 42 22, 42 35 Z" fill="rgba(212,175,55,0.25)" stroke="#ff2a4b" stroke-width="0.9"/>
+                <circle cx="95" cy="14" r="2.5" fill="#f9e29c"/>
+            </svg>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/70 border border-amber-400/35 text-amber-200 text-xs tracking-[0.22em] uppercase mb-5">
+                <span>✦</span> Celebration Sequence Activated <span>✦</span>
+            </div>
+
+            <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide holo-text-gold leading-tight mb-4">
+                Happy Birthday,<br class="sm:hidden"> Ate Gina!
+            </h1>
+
+            <p class="font-playfair italic text-lg sm:text-xl text-rose-100/90 max-w-2xl mx-auto leading-relaxed mb-6">
+                “To my Spiritual Leader, mentor, and a true reflection of grace—today celebrates the gift of your life.”
+            </p>
+
+            <!-- Interactive Progress Tracker -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-rose-200/80 bg-black/40 border border-rose-500/25 rounded-2xl px-4 py-2.5">
+                <span class="uppercase tracking-wider text-amber-300 font-semibold">Interactive Surprises:</span>
+                <span id="progressStatus" class="font-medium">0 / 3 Petals Explored • Candles Lit</span>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SURPRISE 1: CONSTELLATION OF GRATITUDE (BLOOMING PETAL NODES)     -->
+        <!-- ================================================================= -->
+        <section class="holo-panel rounded-3xl p-6 sm:p-9 fade-slide-up" style="animation-delay: 0.12s;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-rose-500/20 pb-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-rose-400 font-semibold block mb-1">
+                        Module 01 // Blooming Hologram Petals
+                    </span>
+                    <h2 class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">
+                        Constellation of Gratitude
+                    </h2>
+                </div>
+                <p class="text-xs text-rose-200/75">
+                    Tap each blooming crimson node to decode a memory
+                </p>
+            </div>
+
+            <!-- 3 Interactive Floral Nodes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <!-- Node 1 -->
+                <button data-petal="0" class="gratitude-node active text-left p-5 rounded-2xl bg-gradient-to-br from-rose-950/65 to-black/70 border border-rose-500/40 flex flex-col justify-between group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-600/25 border border-amber-300/40 flex items-center justify-center text-amber-300 group-hover:scale-110 transition-transform">
+                            <!-- Flower Icon SVG -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <path d="M12 3c2 3 3 6 0 9-3-3-2-6 0-9zm0 9c3-2 6-3 9 0-3 3-6 2-9 0zm0 0c2 3 3 6 0 9-3-3-2-6 0-9zm0 0c-3-2-6-3-9 0 3 3 6 2 9 0z"/>
+                                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-amber-300/80 font-mono">Node 01</span>
+                    </div>
+                    <div>
+                        <h3 class="font-cinzel text-base font-semibold text-rose-50 mb-1">Unwavering Grace</h3>
+                        <p class="text-xs text-rose-200/70">Journeying with me through every season</p>
+                    </div>
+                </button>
+
+                <!-- Node 2 -->
+                <button data-petal="1" class="gratitude-node text-left p-5 rounded-2xl bg-gradient-to-br from-rose-950/65 to-black/70 border border-rose-500/40 flex flex-col justify-between group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-600/25 border border-amber-300/40 flex items-center justify-center text-amber-300 group-hover:scale-110 transition-transform">
+                            <!-- Light / Compass Icon SVG -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="9"/>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                            </svg>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-amber-300/80 font-mono">Node 02</span>
+                    </div>
+                    <div>
+                        <h3 class="font-cinzel text-base font-semibold text-rose-50 mb-1">Walk With the Lord</h3>
+                        <p class="text-xs text-rose-200/70">Guiding my spiritual steps closer to Him</p>
+                    </div>
+                </button>
+
+                <!-- Node 3 -->
+                <button data-petal="2" class="gratitude-node text-left p-5 rounded-2xl bg-gradient-to-br from-rose-950/65 to-black/70 border border-rose-500/40 flex flex-col justify-between group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-600/25 border border-amber-300/40 flex items-center justify-center text-amber-300 group-hover:scale-110 transition-transform">
+                            <!-- Crown / Wisdom Spark SVG -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+                            </svg>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-amber-300/80 font-mono">Node 03</span>
+                    </div>
+                    <div>
+                        <h3 class="font-cinzel text-base font-semibold text-rose-50 mb-1">Beyond Books & Walls</h3>
+                        <p class="text-xs text-rose-200/70">Wisdom that widened my perspective</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Dynamic Hologram Message Display Box -->
+            <div id="petalDisplay" class="relative rounded-2xl bg-black/55 border border-amber-400/35 p-6 sm:p-7 transition-all duration-300">
+                <div class="flex items-center gap-2 text-amber-300 text-xs uppercase tracking-[0.2em] mb-2 font-medium">
+                    <span id="petalTag">Transmission 01 // Unwavering Grace</span>
+                </div>
+                <p id="petalText" class="text-rose-50/95 text-base sm:text-lg leading-relaxed font-light">
+                    Ate Gina, I am truly grateful for your life and for the countless things you have journeyed through with me—even during the times when I haven't been the most obedient. Your patience, love, and steadfast heart mean more to me than words can ever express.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SURPRISE 2: HOLOGRAPHIC SANS RIVAL CAKE & INTERACTIVE CANDLES     -->
+        <!-- ================================================================= -->
+        <section class="holo-panel rounded-3xl p-6 sm:p-9 fade-slide-up" style="animation-delay: 0.22s;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-rose-500/20 pb-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-semibold block mb-1">
+                        Module 02 // Artisanal Hologram Confection
+                    </span>
+                    <h2 class="font-cinzel text-xl sm:text-2xl font-semibold text-rose-50">
+                        Holographic Sans Rival Suite
+                    </h2>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 self-start sm:self-auto">
+                    Layers of Cashew Meringue &amp; Buttercream
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Interactive SVG Sans Rival Cake -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center relative py-4">
+                    <div class="relative w-full max-w-[310px] cursor-pointer group" id="cakeContainer" title="Tap candles to blow them out!">
+                        <!-- Ambient Glow Behind Cake -->
+                        <div id="cakeAura" class="absolute inset-4 bg-gradient-to-t from-rose-600/25 via-amber-400/20 to-transparent rounded-full blur-2xl transition-opacity duration-700"></div>
+
+                        <!-- Custom Futuristic Sans Rival SVG -->
+                        <svg viewBox="0 0 320 260" class="w-full h-auto relative z-10 drop-shadow-[0_10px_25px_rgba(212,175,55,0.28)]">
+                            <defs>
+                                <linearGradient id="buttercream" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#f3d58d"/>
+                                    <stop offset="50%" stop-color="#fff4d4"/>
+                                    <stop offset="100%" stop-color="#d4af37"/>
+                                </linearGradient>
+                                <linearGradient id="meringue" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#8c5828"/>
+                                    <stop offset="50%" stop-color="#c48b45"/>
+                                    <stop offset="100%" stop-color="#7a491d"/>
+                                </linearGradient>
+                                <linearGradient id="holoPlate" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="rgba(255,42,75,0.2)"/>
+                                    <stop offset="50%" stop-color="rgba(212,175,55,0.75)"/>
+                                    <stop offset="100%" stop-color="rgba(255,42,75,0.2)"/>
+                                </linearGradient>
+                                <radialGradient id="flameGrad" cx="50%" cy="65%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="45%" stop-color="#fde047"/>
+                                    <stop offset="85%" stop-color="#ff2a4b"/>
+                                    <stop offset="100%" stop-color="transparent"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Holographic Pedestal Base -->
+                            <ellipse cx="160" cy="226" rx="138" ry="18" fill="url(#holoPlate)" stroke="#f9e29c" stroke-width="1.2"/>
+                            <ellipse cx="160" cy="232" rx="115" ry="12" fill="none" stroke="#ff2a4b" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="6 4"/>
+                            <path d="M135 238 L185 238 L175 250 L145 250 Z" fill="rgba(212,175,55,0.35)" stroke="#f9e29c" stroke-width="1"/>
+
+                            <!-- Sans Rival Multi-Layered Architecture (4 crisp meringue + buttercream tiers) -->
+                            <!-- Layer 1 (Bottom Meringue) -->
+                            <rect x="65" y="196" width="190" height="16" rx="6" fill="url(#meringue)" stroke="#f9e29c" stroke-width="0.8"/>
+                            <!-- Layer 2 (French Buttercream) -->
+                            <rect x="62" y="182" width="196" height="14" rx="5" fill="url(#buttercream)"/>
+                            <!-- Layer 3 (Crisp Cashew Meringue) -->
+                            <rect x="65" y="166" width="190" height="16" rx="6" fill="url(#meringue)" stroke="#f9e29c" stroke-width="0.8"/>
+                            <!-- Layer 4 (French Buttercream) -->
+                            <rect x="62" y="152" width="196" height="14" rx="5" fill="url(#buttercream)"/>
+                            <!-- Layer 5 (Crisp Cashew Meringue) -->
+                            <rect x="65" y="136" width="190" height="16" rx="6" fill="url(#meringue)" stroke="#f9e29c" stroke-width="0.8"/>
+                            <!-- Top Buttercream Frosting & Chopped Cashew Crown -->
+                            <rect x="60" y="120" width="200" height="16" rx="7" fill="url(#buttercream)" stroke="#fff5f5" stroke-width="1"/>
+
+                            <!-- Roasted Cashew Crumble Bits & Crimson Rose Accents on Cake -->
+                            <g fill="#7a491d" opacity="0.85">
+                                <circle cx="85" cy="127" r="2.5"/><circle cx="105" cy="125" r="2"/>
+                                <circle cx="130" cy="128" r="2.8"/><circle cx="155" cy="124" r="2.2"/>
+                                <circle cx="180" cy="128" r="2.6"/><circle cx="205" cy="125" r="2"/>
+                                <circle cx="230" cy="127" r="2.5"/><circle cx="95" cy="189" r="1.8"/>
+                                <circle cx="145" cy="189" r="2"/><circle cx="215" cy="189" r="1.8"/>
+                                <circle cx="115" cy="159" r="2"/><circle cx="190" cy="159" r="1.9"/>
+                            </g>
+
+                            <!-- Crimson Rose Garnish on Top Edge -->
+                            <g transform="translate(82, 114)">
+                                <circle cx="0" cy="0" r="8" fill="#be123c" stroke="#fda4af" stroke-width="1"/>
+                                <circle cx="0" cy="0" r="4" fill="#ff2a4b"/>
+                            </g>
+                            <g transform="translate(238, 114)">
+                                <circle cx="0" cy="0" r="8" fill="#be123c" stroke="#fda4af" stroke-width="1"/>
+                                <circle cx="0" cy="0" r="4" fill="#ff2a4b"/>
+                            </g>
+
+                            <!-- 3 Sleek Gold & Crimson Holographic Candles -->
+                            <!-- Candle Left -->
+                            <g transform="translate(115, 72)">
+                                <rect x="-4" y="14" width="8" height="34" rx="3" fill="url(#buttercream)" stroke="#ff2a4b" stroke-width="1"/>
+                                <line x1="0" y1="9" x2="0" y2="14" stroke="#fff" stroke-width="1.5"/>
+                                <ellipse class="candle-flame" cx="0" cy="0" rx="7" ry="13" fill="url(#flameGrad)"/>
+                            </g>
+                            <!-- Candle Center (Tallest) -->
+                            <g transform="translate(160, 62)">
+                                <rect x="-4.5" y="14" width="9" height="44" rx="3" fill="#ff2a4b" stroke="#f9e29c" stroke-width="1.2"/>
+                                <line x1="0" y1="9" x2="0" y2="14" stroke="#fff" stroke-width="1.5"/>
+                                <ellipse class="candle-flame" cx="0" cy="0" rx="8" ry="15" fill="url(#flameGrad)"/>
+                            </g>
+                            <!-- Candle Right -->
+                            <g transform="translate(205, 72)">
+                                <rect x="-4" y="14" width="8" height="34" rx="3" fill="url(#buttercream)" stroke="#ff2a4b" stroke-width="1"/>
+                                <line x1="0" y1="9" x2="0" y2="14" stroke="#fff" stroke-width="1.5"/>
+                                <ellipse class="candle-flame" cx="0" cy="0" rx="7" ry="13" fill="url(#flameGrad)"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Cake Message & Interactive Wish Trigger -->
+                <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                    <p class="text-rose-100/90 text-sm sm:text-base leading-relaxed font-light">
+                        Because no celebration for <strong class="text-amber-300 font-medium">Ate Gina</strong> is complete without her favorite <span class="text-amber-200 italic font-playfair">Sans Rival</span>—crafted here in golden holographic layers of crisp cashew meringue and rich French buttercream.
+                    </p>
+
+                    <div id="wishBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-600/25 to-amber-500/20 border border-amber-300/50 p-4 text-amber-100 text-sm fade-slide-up">
+                        ✨ <strong>Wish Transmitted!</strong> May every layer of this coming year be filled with sweetness, joy, and overflowing blessings!
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <button id="blowCandlesBtn" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500/90 to-yellow-600/90 hover:from-amber-400 hover:to-yellow-500 text-stone-950 font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(212,175,55,0.4)] transition active:scale-95 flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span id="candleBtnText">Make a Wish &amp; Blow Candles</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SURPRISE 3: PROPHETIC BLESSING DECODER & JOB 36:11 SCRIPTURE      -->
+        <!-- ================================================================= -->
+        <section class="holo-panel rounded-3xl p-6 sm:p-9 fade-slide-up" style="animation-delay: 0.32s;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-rose-500/20 pb-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-rose-400 font-semibold block mb-1">
+                        Module 03 // Sacred Proclamation
+                    </span>
+                    <h2 class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">
+                        Birthday Prayer &amp; Scripture Seal
+                    </h2>
+                </div>
+                <span class="text-xs text-rose-200/75 font-mono">REF // JOB 36:11</span>
+            </div>
+
+            <!-- Sealed State Before Clicking -->
+            <div id="scriptureLockedBox" class="text-center py-8 px-4 rounded-2xl bg-black/45 border border-dashed border-amber-400/40">
+                <p class="text-rose-100/80 text-sm sm:text-base max-w-lg mx-auto mb-6 font-light">
+                    A special birthday prayer for your health, wisdom, and favor—sealed with a prophetic Scripture promise—is ready to be unlocked.
+                </p>
+                <button id="unlockBlessingBtn" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-700 via-red-600 to-rose-700 hover:from-rose-600 hover:to-red-500 text-white font-medium text-xs sm:text-sm uppercase tracking-widest border border-amber-300/60 shadow-[0_0_25px_rgba(255,42,75,0.45)] transition active:scale-95 inline-flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/>
+                    </svg>
+                    Unlock Scripture &amp; Blessing
+                </button>
+            </div>
+
+            <!-- Unlocked Blessing & Job 36:11 Content -->
+            <div id="scriptureUnlockedBox" class="hidden space-y-6 fade-slide-up">
+                <!-- Prayer Declaration -->
+                <div class="rounded-2xl bg-rose-950/40 border border-rose-500/30 p-6 sm:p-7 space-y-4">
+                    <h3 class="font-cinzel text-lg text-amber-300 tracking-wide">
+                        My Prayer &amp; Declaration Over Your Life:
+                    </h3>
+                    <p class="text-rose-50/95 text-sm sm:text-base leading-relaxed font-light">
+                        Thank you for helping me grow in my journey with the Lord and for teaching me truths I never learned in school nor at home. You widened my perspective and helped shape who I am today.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-black/50 border border-amber-400/25 text-center">
+                            <span class="block text-amber-300 font-cinzel text-sm font-semibold mb-0.5">Divine Health</span>
+                            <span class="text-xs text-rose-200/75">Renewed strength &amp; vitality</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-black/50 border border-amber-400/25 text-center">
+                            <span class="block text-amber-300 font-cinzel text-sm font-semibold mb-0.5">Heavenly Wisdom</span>
+                            <span class="text-xs text-rose-200/75">Discernment &amp; fresh vision</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-black/50 border border-amber-400/25 text-center">
+                            <span class="block text-amber-300 font-cinzel text-sm font-semibold mb-0.5">Abundant Favor</span>
+                            <span class="text-xs text-rose-200/75">In every area of your life</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlighted Golden Holographic Frame for Job 36:11 -->
+                <div class="relative rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-amber-500/15 via-rose-950/60 to-amber-500/15 border-2 border-amber-300/60 shadow-[0_0_30px_rgba(212,175,55,0.25)] text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-300/20 text-amber-200 text-[11px] uppercase tracking-[0.25em] mb-4 font-semibold">
+                        Scripture Promise
+                    </span>
+                    <blockquote class="font-playfair italic text-xl sm:text-2xl md:text-[26px] text-amber-50 leading-relaxed mb-4">
+                        “If they obey and serve him, they will spend the rest of their days in prosperity and their years in contentment.”
+                    </blockquote>
+                    <cite class="not-italic font-cinzel text-sm sm:text-base font-bold tracking-[0.2em] text-amber-300 uppercase">
+                        — Job 36:11 —
+                    </cite>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER & RE-SEAL / CELEBRATE CONTROLS -->
+        <footer class="text-center pt-4 pb-8 space-y-4">
+            <p class="font-playfair italic text-rose-200/80 text-sm sm:text-base">
+                Honoring you today and always, Ate Gina. Happy Birthday!
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="celebrateMoreBtn" class="px-5 py-2.5 rounded-full bg-rose-950/70 hover:bg-rose-900/80 border border-rose-400/40 text-rose-100 text-xs uppercase tracking-wider transition active:scale-95">
+                    ✦ Shower Rose Petals &amp; Gold Sparks
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. AMBIENT HOLOGRAPHIC PARTICLE & FALLING PETAL ENGINE (HTML5 CANVAS)
+         * =========================================================================
+         */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+                spawnBurst(mouse.x, mouse.y, 8);
+            }
+        }, { passive: true });
+
+        class HoloParticle {
+            constructor(x, y, isBurst = false) {
+                this.x = x !== undefined ? x : Math.random() * canvas.width;
+                this.y = y !== undefined ? y : Math.random() * canvas.height;
+                this.isBurst = isBurst;
+                this.isPetal = Math.random() > 0.45;
+                this.size = this.isPetal ? (Math.random() * 5 + 3.5) : (Math.random() * 2.5 + 1);
+                this.speedX = isBurst ? (Math.random() - 0.5) * 7 : (Math.random() - 0.5) * 0.7;
+                this.speedY = isBurst ? (Math.random() - 0.5) * 7 - 1.5 : (Math.random() * 0.8 + 0.25);
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.04;
+                this.alpha = isBurst ? 1 : (Math.random() * 0.55 + 0.2);
+                this.decay = isBurst ? (Math.random() * 0.018 + 0.012) : 0;
+                // Crimson red or champagne gold palette
+                this.colorType = Math.random() > 0.42 ? 'crimson' : 'gold';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.isBurst) {
+                    this.speedY += 0.08; // gentle gravity on burst sparks
+                    this.alpha -= this.decay;
+                } else {
+                    // Subtle mouse repulsion/attraction swirl
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = this.x - mouse.x;
+                        const dy = this.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 110) {
+                            this.x += (dx / dist) * 0.9;
+                            this.y += (dy / dist) * 0.9;
+                        }
+                    }
+
+                    // Wrap smoothly around screen edges
+                    if (this.y > canvas.height + 15) {
+                        this.y = -10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                    if (this.x > canvas.width + 15) this.x = -10;
+                    if (this.x < -15) this.x = canvas.width + 10;
+                }
+            }
+
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = Math.max(0, this.alpha);
+
+                if (this.isPetal) {
+                    // Draw stylized luminous rose petal
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size, -this.size, this.size, this.size, 0, this.size * 1.2);
+                    ctx.bezierCurveTo(-this.size, this.size, -this.size, -this.size, 0, -this.size);
+                    ctx.fillStyle = this.colorType === 'crimson' ? '#ff2a4b' : '#d4af37';
+                    ctx.shadowColor = this.colorType === 'crimson' ? '#ff2a4b' : '#f9e29c';
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                } else {
+                    // Draw glowing holographic star/spark
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.colorType === 'crimson' ? '#ff6b81' : '#f9e29c';
+                    ctx.shadowColor = '#f9e29c';
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initAmbientParticles() {
+            particles = [];
+            const count = window.innerWidth < 640 ? 35 : 65;
+            for (let i = 0; i < count; i++) {
+                particles.push(new HoloParticle());
+            }
+        }
+
+        function spawnBurst(x, y, amount = 32) {
+            for (let i = 0; i < amount; i++) {
+                particles.push(new HoloParticle(x, y, true));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].isBurst && particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initAmbientParticles();
+        animateParticles();
+
+        /**
+         * =========================================================================
+         * 2. FUTURISTIC HARMONIC AUDIO SYNTHESIZER (TONE.JS)
+         * =========================================================================
+         */
+        let soundEnabled = false;
+        let synth = null;
+
+        async function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.08, decay: 0.5, sustain: 0.2, release: 1.8 }
+                }).toDestination();
+                synth.volume.value = -10;
+            }
+        }
+
+        function playChime(notes = ['C5', 'E5', 'G5', 'B5']) {
+            if (!soundEnabled || !synth) return;
+            const now = Tone.now();
+            notes.forEach((note, idx) => {
+                synth.triggerAttackRelease(note, '8n', now + idx * 0.09);
+            });
+        }
+
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundOnIcon = document.getElementById('soundOnIcon');
+        const soundOffIcon = document.getElementById('soundOffIcon');
+        const soundLabel = document.getElementById('soundLabel');
+
+        soundToggleBtn.addEventListener('click', async () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                await initAudio();
+                soundOnIcon.classList.remove('hidden');
+                soundOffIcon.classList.add('hidden');
+                soundLabel.textContent = 'Audio On';
+                playChime(['E5', 'G#5', 'B5']);
+            } else {
+                soundOnIcon.classList.add('hidden');
+                soundOffIcon.classList.remove('hidden');
+                soundLabel.textContent = 'Audio Off';
+            }
+        });
+
+        /**
+         * =========================================================================
+         * 3. STAGE 1 -> STAGE 2 UNLOCK TRANSITION
+         * =========================================================================
+         */
+        const unlockBtn = document.getElementById('unlockBtn');
+        const lockScreen = document.getElementById('lockScreen');
+        const mainCard = document.getElementById('mainCard');
+
+        unlockBtn.addEventListener('click', async (e) => {
+            // Enable audio gracefully on first interaction if user hasn't muted
+            if (!soundEnabled) {
+                soundEnabled = true;
+                await initAudio();
+                soundOnIcon.classList.remove('hidden');
+                soundOffIcon.classList.add('hidden');
+                soundLabel.textContent = 'Audio On';
+            }
+            playChime(['C5', 'E5', 'G5', 'B5', 'D6']);
+
+            const rect = unlockBtn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+
+            lockScreen.style.opacity = '0';
+            lockScreen.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                lockScreen.classList.add('hidden');
+                mainCard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        });
+
+        /**
+         * =========================================================================
+         * 4. INTERACTIVE CONSTELLATION OF GRATITUDE NODES
+         * =========================================================================
+         */
+        const gratitudeMessages = [
+            {
+                tag: 'Transmission 01 // Unwavering Grace',
+                text: "Ate Gina, I am truly grateful for your life and for the countless things you have journeyed through with me—even during the times when I haven't been the most obedient. Your patience, love, and steadfast heart mean more to me than words can ever express."
+            },
+            {
+                tag: 'Transmission 02 // Journey With The Lord',
+                text: "You have genuinely helped me in my journey with the Lord. Having you as my Spiritual Leader has anchored my faith, encouraged me to seek God deeper, and shown me what walking closely with Him truly looks like."
+            },
+            {
+                tag: 'Transmission 03 // Wisdom Beyond Measure',
+                text: "You taught me things that I have never learned in school nor at home. Your guidance has widened my perspective in life, and you are truly one of the people who have shaped who I am today."
+            }
+        ];
+
+        const exploredPetals = new Set([0]);
+        let candlesBlown = false;
+
+        function updateProgressStatus() {
+            const statusEl = document.getElementById('progressStatus');
+            const candleText = candlesBlown ? 'Wish Sent ✨' : 'Candles Lit';
+            statusEl.textContent = `${exploredPetals.size} / 3 Petals Explored • ${candleText}`;
+        }
+        updateProgressStatus();
+
+        const petalButtons = document.querySelectorAll('.gratitude-node');
+        const petalTag = document.getElementById('petalTag');
+        const petalText = document.getElementById('petalText');
+        const petalDisplay = document.getElementById('petalDisplay');
+
+        petalButtons.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                const index = parseInt(btn.getAttribute('data-petal'), 10);
+                exploredPetals.add(index);
+                updateProgressStatus();
+
+                petalButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                petalDisplay.style.opacity = '0.35';
+                setTimeout(() => {
+                    petalTag.textContent = gratitudeMessages[index].tag;
+                    petalText.textContent = gratitudeMessages[index].text;
+                    petalDisplay.style.opacity = '1';
+                }, 160);
+
+                const notesByNode = [
+                    ['D5', 'F#5', 'A5'],
+                    ['E5', 'G#5', 'B5'],
+                    ['F#5', 'A#5', 'C#6']
+                ];
+                playChime(notesByNode[index]);
+
+                const rect = btn.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+            });
+        });
+
+        /**
+         * =========================================================================
+         * 5. HOLOGRAPHIC SANS RIVAL CAKE & INTERACTIVE CANDLES
+         * =========================================================================
+         */
+        const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+        const cakeContainer = document.getElementById('cakeContainer');
+        const flames = document.querySelectorAll('.candle-flame');
+        const wishBanner = document.getElementById('wishBanner');
+        const candleBtnText = document.getElementById('candleBtnText');
+
+        function toggleCandles() {
+            candlesBlown = !candlesBlown;
+            updateProgressStatus();
+
+            const rect = cakeContainer.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height * 0.35;
+
+            if (candlesBlown) {
+                flames.forEach(f => f.classList.add('extinguished'));
+                wishBanner.classList.remove('hidden');
+                candleBtnText.textContent = 'Relight Hologram Candles';
+                spawnBurst(centerX, centerY, 55);
+                playChime(['G5', 'B5', 'D6', 'G6']);
+            } else {
+                flames.forEach(f => f.classList.remove('extinguished'));
+                wishBanner.classList.add('hidden');
+                candleBtnText.textContent = 'Make a Wish & Blow Candles';
+                spawnBurst(centerX, centerY, 20);
+                playChime(['C5', 'G5']);
+            }
+        }
+
+        blowCandlesBtn.addEventListener('click', toggleCandles);
+        cakeContainer.addEventListener('click', toggleCandles);
+
+        /**
+         * =========================================================================
+         * 6. SCRIPTURE & BLESSING UNLOCKER (JOB 36:11)
+         * =========================================================================
+         */
+        const unlockBlessingBtn = document.getElementById('unlockBlessingBtn');
+        const scriptureLockedBox = document.getElementById('scriptureLockedBox');
+        const scriptureUnlockedBox = document.getElementById('scriptureUnlockedBox');
+
+        unlockBlessingBtn.addEventListener('click', () => {
+            const rect = unlockBlessingBtn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 60);
+            playChime(['C5', 'E5', 'G5', 'B5', 'D6', 'G6']);
+
+            scriptureLockedBox.classList.add('hidden');
+            scriptureUnlockedBox.classList.remove('hidden');
+        });
+
+        /**
+         * =========================================================================
+         * 7. CELEBRATION PETAL BURST BUTTONS
+         * =========================================================================
+         */
+        function triggerCelebrationShower() {
+            playChime(['E5', 'B5', 'E6']);
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const rx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+                    const ry = Math.random() * canvas.height * 0.45 + canvas.height * 0.15;
+                    spawnBurst(rx, ry, 28);
+                }, i * 160);
+            }
+        }
+
+        document.getElementById('burstBtn').addEventListener('click', triggerCelebrationShower);
+        document.getElementById('celebrateMoreBtn').addEventListener('click', triggerCelebrationShower);
+    </script>
+</body>
+</html>
